@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Register — SpendWise{% endblock %}
+
+{% block body %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <h1 style="margin: 0 0 0.4rem;">Register</h1>
+    <p style="color: var(--text-muted); margin: 0 0 1.3rem;">Create your SpendWise account and set a monthly budget.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      <div class="flash-list">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('register') }}">
+      <div class="form-group">
+        <label for="full_name">Full Name</label>
+        <input id="full_name" name="full_name" type="text" placeholder="e.g., Prapti Sawant">
+      </div>
+      <div class="form-group">
+        <label for="username">Username *</label>
+        <input id="username" name="username" type="text" required placeholder="Choose a username">
+      </div>
+      <div class="form-group">
+        <label for="monthly_budget">Monthly Budget (Rs.) *</label>
+        <input id="monthly_budget" name="monthly_budget" type="number" step="100" min="100" value="10000" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password *</label>
+        <input id="password" name="password" type="password" required minlength="4" placeholder="Minimum 4 characters">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-green" type="submit">Register</button>
+        <a class="btn btn-dark" href="{{ url_for('login') }}">Back to Login</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

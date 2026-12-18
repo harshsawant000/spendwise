@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Add Entry — SpendWise{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Add Transaction</h1>
+<p class="page-meta">Record a new expense or income entry.</p>
+
+<div class="card" style="max-width: 640px;">
+  <form method="POST" action="{{ url_for('add_transaction') }}">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="tx_type">Type *</label>
+        <select id="tx_type" name="tx_type" onchange="syncCategories()">
+          <option value="expense" {% if form_data.get('tx_type', 'expense') == 'expense' %}selected{% endif %}>Expense</option>
+          <option value="income" {% if form_data.get('tx_type') == 'income' %}selected{% endif %}>Income</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="tx_date">Date *</label>
+        <input id="tx_date" name="tx_date" type="date" required value="{{ form_data.get('tx_date', today) }}">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="title">Title / Description *</label>
+      <input id="title" name="title" type="text" required value="{{ form_data.get('title', '') }}" placeholder="e.g., Hostel Mess Fee, Bus Pass">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="category">Category *</label>
+        <select id="category" name="category" required>
+          {% for cat in expense_categories %}
+            <option value="{{ cat }}" {% if form_data.get('category') == cat %}selected{% endif %}>{{ cat }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="amount">Amount (Rs.) *</label>
+        <input id="amount" name="amount" type="number" step="0.01" min="0.01" required value="{{ form_data.get('amount', '') }}" placeholder="e.g., 450">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="payment_mode">Payment Mode</label>
+        <select id="payment_mode" name="payment_mode">
+          {% for mode in payment_modes %}
+            <option value="{{ mode }}" {% if form_data.get('payment_mode', 'UPI') == mode %}selected{% endif %}>{{ mode }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="notes">Notes (optional)</label>
+        <input id="notes" name="notes" type="text" value="{{ form_data.get('notes', '') }}" placeholder="Optional note">
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-green" type="submit">Save Entry</button>
+      <a class="btn btn-dark" href="{{ url_for('transactions_list') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<script>
+  const expenseCats = {{ expense_categories | tojson }};
+  const incomeCats = {{ income_categories | tojson }};
+  function syncCategories() {
+    const t = document.getElementById("tx_type").value;
+    const sel = document.getElementById("category");
+    const list = t === "income" ? incomeCats : expenseCats;
+    sel.innerHTML = "";
+    list.forEach((c) => {
+      const opt = document.createElement("option");
+      opt.value = c;
+      opt.textContent = c;
+      sel.appendChild(opt);
+    });
+  }
+</script>
+{% endblock %}

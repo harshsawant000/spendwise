@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}SpendWise Expense &amp; Budget Tracker{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  {% if current_user.is_authenticated %}
+  <header class="navbar">
+    <a class="brand" href="{{ url_for('dashboard') }}">SpendWise</a>
+    <nav class="nav-links">
+      <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">Dashboard</a>
+      <a href="{{ url_for('add_transaction') }}" class="{% if request.endpoint == 'add_transaction' %}active{% endif %}">Add Entry</a>
+      <a href="{{ url_for('transactions_list') }}" class="{% if request.endpoint == 'transactions_list' %}active{% endif %}">Transactions</a>
+      <a href="{{ url_for('budgets_page') }}" class="{% if request.endpoint == 'budgets_page' %}active{% endif %}">Budgets</a>
+      <a href="{{ url_for('bills_page') }}" class="{% if request.endpoint == 'bills_page' %}active{% endif %}">Bills</a>
+      <a href="{{ url_for('generate_report_pdf', period='monthly') }}">PDF Statement</a>
+      <a href="{{ url_for('export_csv') }}">CSV</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+  </header>
+  {% endif %}
+
+  {% block body %}
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      <div class="flash-list">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+  {% endblock %}
+
+  <footer class="footer">SpendWise — Personal &amp; Hostel Expense Tracker</footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

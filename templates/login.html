@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Login — SpendWise{% endblock %}
+
+{% block body %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <h1 style="margin: 0 0 0.4rem;">Login</h1>
+    <p style="color: var(--text-muted); margin: 0 0 1.3rem;">Welcome back. Sign in to track your expenses and budgets.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      <div class="flash-list">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('login') }}">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" required placeholder="Enter username">
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required placeholder="Enter password">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-green" type="submit">Login</button>
+        <a class="btn btn-dark" href="{{ url_for('register') }}">Register</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
